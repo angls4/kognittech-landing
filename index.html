@@ -1,0 +1,3871 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KognitTech.cloud — Intelligent Systems. Seamless Automation.</title>
+    <meta name="description" content="KognitTech.cloud menyediakan jasa pembuatan sistem informasi custom, solusi kecerdasan buatan (AI), dan integrasi combo keduanya untuk bisnis yang berkembang.">
+    <meta property="og:title" content="KognitTech.cloud — Bangun Sistem Informasi Modern & Solusi AI Cerdas">
+    <meta property="og:description" content="Dari digitalisasi operasional hingga otomatisasi pintar. All-in-One IT & AI Partner untuk pertumbuhan bisnis Anda.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           CSS CUSTOM PROPERTIES (THEMING)
+           ============================================================ */
+        :root {
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --accent-cyan: #00f2fe;
+            --accent-violet: #8b5cf6;
+            --accent-gradient: linear-gradient(135deg, #00f2fe 0%, #8b5cf6 100%);
+            --accent-gradient-reverse: linear-gradient(135deg, #8b5cf6 0%, #00f2fe 100%);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --radius-full: 9999px;
+
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease;
+            --transition-slow: 0.6s ease;
+
+            --max-width: 1200px;
+            --header-height: 72px;
+        }
+
+        /* DARK MODE (DEFAULT) */
+        [data-theme="dark"] {
+            --bg-primary: #020617;
+            --bg-secondary: #091e1b;
+            --bg-card: rgba(2, 44, 34, 0.4);
+            --bg-card-hover: rgba(2, 44, 34, 0.6);
+            --bg-header: rgba(2, 6, 23, 0.7);
+            --bg-header-scrolled: rgba(2, 6, 23, 0.92);
+            --bg-modal-overlay: rgba(2, 6, 23, 0.85);
+            --bg-input: rgba(2, 44, 34, 0.3);
+            --bg-badge: rgba(0, 242, 254, 0.08);
+            --bg-footer: #010409;
+
+            --text-primary: #f0f4f8;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --text-badge: #00f2fe;
+
+            --border-card: rgba(0, 242, 254, 0.12);
+            --border-glow: rgba(0, 242, 254, 0.3);
+            --border-input: rgba(0, 242, 254, 0.2);
+            --border-divider: rgba(148, 163, 184, 0.08);
+
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+            --shadow-card-hover: 0 8px 40px rgba(0, 242, 254, 0.1);
+            --shadow-cta: 0 4px 30px rgba(0, 242, 254, 0.3), 0 0 60px rgba(139, 92, 246, 0.15);
+            --shadow-glow: 0 0 20px rgba(0, 242, 254, 0.15);
+
+            --glass-bg: rgba(2, 44, 34, 0.4);
+            --glass-border: rgba(0, 242, 254, 0.1);
+            --glass-blur: 16px;
+
+            --particle-opacity: 0.4;
+            --mockup-bg: linear-gradient(145deg, #0f2b26 0%, #0a1628 100%);
+            --mockup-sidebar: #071a16;
+            --mockup-card: rgba(0, 242, 254, 0.06);
+            --mockup-border: rgba(0, 242, 254, 0.1);
+        }
+
+        /* LIGHT MODE */
+        [data-theme="light"] {
+            --bg-primary: #f9fafb;
+            --bg-secondary: #f3f4f6;
+            --bg-card: #ffffff;
+            --bg-card-hover: #ffffff;
+            --bg-header: rgba(249, 250, 251, 0.8);
+            --bg-header-scrolled: rgba(249, 250, 251, 0.95);
+            --bg-modal-overlay: rgba(249, 250, 251, 0.9);
+            --bg-input: #ffffff;
+            --bg-badge: rgba(139, 92, 246, 0.06);
+            --bg-footer: #0f172a;
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --text-badge: #7c3aed;
+
+            --border-card: rgba(148, 163, 184, 0.2);
+            --border-glow: rgba(139, 92, 246, 0.3);
+            --border-input: rgba(148, 163, 184, 0.3);
+            --border-divider: rgba(148, 163, 184, 0.12);
+
+            --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow-card-hover: 0 4px 16px rgba(139, 92, 246, 0.08), 0 8px 32px rgba(0, 0, 0, 0.06);
+            --shadow-cta: 0 4px 20px rgba(139, 92, 246, 0.3), 0 0 40px rgba(139, 92, 246, 0.1);
+            --shadow-glow: 0 0 12px rgba(139, 92, 246, 0.1);
+
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(148, 163, 184, 0.15);
+            --glass-blur: 12px;
+
+            --particle-opacity: 0.15;
+            --mockup-bg: linear-gradient(145deg, #f1f5f9 0%, #e8ecf1 100%);
+            --mockup-sidebar: #e2e8f0;
+            --mockup-card: rgba(139, 92, 246, 0.04);
+            --mockup-border: rgba(148, 163, 184, 0.2);
+        }
+
+        /* ============================================================
+           RESET & BASE
+           ============================================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            overflow-x: hidden;
+            transition: background-color var(--transition-base), color var(--transition-base);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+
+        img { max-width: 100%; display: block; }
+        button { cursor: pointer; border: none; background: none; font-family: inherit; }
+        input, textarea { font-family: inherit; }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        @media (min-width: 768px) {
+            .container { padding: 0 40px; }
+        }
+
+        /* ============================================================
+           LANGUAGE TOGGLE SYSTEM
+           ============================================================ */
+        .lang-en { display: none; }
+        [data-lang="en"] .lang-en { display: inline; }
+        [data-lang="en"] .lang-id { display: none; }
+        .lang-en-block { display: none; }
+        [data-lang="en"] .lang-en-block { display: block; }
+        [data-lang="en"] .lang-id-block { display: none; }
+        .lang-id-block { display: block; }
+
+        /* ============================================================
+           TYPOGRAPHY
+           ============================================================ */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--text-primary);
+        }
+
+        .text-gradient {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-mono {
+            font-family: var(--font-mono);
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-badge);
+            background: var(--bg-badge);
+            border: 1px solid var(--border-card);
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 42px);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: clamp(15px, 1.6vw, 18px);
+            color: var(--text-secondary);
+            max-width: 640px;
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+           BUTTONS
+           ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #020617;
+            box-shadow: var(--shadow-cta);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 40px rgba(0, 242, 254, 0.4), 0 0 80px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-card);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* ============================================================
+           SCROLL REVEAL ANIMATIONS
+           ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+
+        /* ============================================================
+           HEADER / NAVBAR
+           ============================================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            background: transparent;
+            border-bottom: 1px solid transparent;
+            transition: background var(--transition-base), border-color var(--transition-base), backdrop-filter var(--transition-base);
+        }
+
+        .header.scrolled {
+            background: var(--bg-header-scrolled);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-bottom-color: var(--border-divider);
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            position: relative;
+        }
+
+        .logo-wordmark {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-name {
+            font-family: var(--font-heading);
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .logo-name .domain {
+            color: var(--accent-cyan);
+        }
+
+        .logo-tagline {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+
+        .header-nav {
+            display: none;
+            align-items: center;
+            gap: 32px;
+        }
+
+        @media (min-width: 1024px) {
+            .header-nav { display: flex; }
+        }
+
+        .header-nav a {
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color var(--transition-fast);
+            position: relative;
+        }
+
+        .header-nav a:hover {
+            color: var(--text-primary);
+        }
+
+        .header-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            border-radius: 1px;
+            transition: width var(--transition-base);
+        }
+
+        .header-nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+            background: transparent;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent-cyan);
+            background: var(--bg-badge);
+        }
+
+        .theme-toggle svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .theme-toggle .icon-sun { display: none; }
+        [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+        [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            align-items: center;
+            background: var(--bg-badge);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-full);
+            padding: 3px;
+            gap: 0;
+        }
+
+        .lang-toggle button {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            color: var(--text-muted);
+            transition: all var(--transition-fast);
+        }
+
+        .lang-toggle button.active {
+            background: var(--accent-gradient);
+            color: #020617;
+        }
+
+        /* Header CTA */
+        .header-cta {
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            .header-cta {
+                display: inline-flex;
+                font-size: 13px;
+                padding: 10px 20px;
+            }
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 24px;
+            padding: 4px 0;
+            z-index: 10;
+        }
+
+        @media (min-width: 1024px) {
+            .hamburger { display: none; }
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 1px;
+            transition: all var(--transition-base);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: var(--bg-primary);
+            border-left: 1px solid var(--border-divider);
+            z-index: 999;
+            padding: 100px 32px 32px;
+            transition: right var(--transition-base);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-base);
+        }
+
+        .mobile-menu-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu a {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-divider);
+            transition: color var(--transition-fast);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .mobile-menu .btn-primary {
+            margin-top: 24px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ============================================================
+           HERO SECTION
+           ============================================================ */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding-top: calc(var(--header-height) + 40px);
+            padding-bottom: 60px;
+            overflow: hidden;
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            background: var(--bg-badge);
+            border: 1px solid var(--border-card);
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            margin-bottom: 24px;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5.5vw, 72px);
+            letter-spacing: -0.03em;
+            line-height: 1.08;
+            margin-bottom: 20px;
+            animation: fadeUp 0.6s ease 0.1s forwards;
+            opacity: 0;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(15px, 1.5vw, 18px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 520px;
+            animation: fadeUp 0.6s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            animation: fadeUp 0.6s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-metrics {
+            display: flex;
+            gap: 32px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-divider);
+            animation: fadeUp 0.6s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-metric {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-metric-value {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .hero-metric-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            letter-spacing: 0.04em;
+            margin-top: 2px;
+        }
+
+        /* Dashboard Mockup */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            animation: fadeUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .dashboard-mockup {
+            width: 100%;
+            max-width: 520px;
+            background: var(--mockup-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--mockup-border);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: transform 0.1s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .mockup-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--mockup-border);
+            background: var(--mockup-sidebar);
+        }
+
+        .mockup-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .mockup-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .mockup-dots span:nth-child(1) { background: #ef4444; }
+        .mockup-dots span:nth-child(2) { background: #eab308; }
+        .mockup-dots span:nth-child(3) { background: #22c55e; }
+
+        .mockup-title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .mockup-body {
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            min-height: 300px;
+        }
+
+        .mockup-sidebar-nav {
+            background: var(--mockup-sidebar);
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            border-right: 1px solid var(--mockup-border);
+        }
+
+        .mockup-sidebar-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--mockup-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            transition: all var(--transition-fast);
+        }
+
+        .mockup-sidebar-icon.active {
+            background: var(--accent-gradient);
+            color: #020617;
+        }
+
+        .mockup-main {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mockup-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .mockup-stat-card {
+            background: var(--mockup-card);
+            border: 1px solid var(--mockup-border);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+        }
+
+        .mockup-stat-label {
+            font-family: var(--font-mono);
+            font-size: 8px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .mockup-stat-value {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 4px;
+        }
+
+        .mockup-stat-change {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: #22c55e;
+            margin-top: 2px;
+        }
+
+        .mockup-chart {
+            flex: 1;
+            background: var(--mockup-card);
+            border: 1px solid var(--mockup-border);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            position: relative;
+            min-height: 100px;
+        }
+
+        .mockup-chart-title {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 10px;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 70px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            border-radius: 3px 3px 0 0;
+            background: var(--accent-gradient);
+            opacity: 0.7;
+            transition: opacity var(--transition-fast);
+            animation: barGrow 1s ease forwards;
+        }
+
+        .chart-bar:hover { opacity: 1; }
+
+        .mockup-ai-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .mockup-ai-card {
+            background: var(--mockup-card);
+            border: 1px solid var(--mockup-border);
+            border-radius: var(--radius-sm);
+            padding: 10px;
+        }
+
+        .mockup-ai-label {
+            font-family: var(--font-mono);
+            font-size: 8px;
+            color: var(--accent-violet);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .ai-pulse {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-violet);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .mockup-progress {
+            height: 4px;
+            background: var(--mockup-border);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .mockup-progress-fill {
+            height: 100%;
+            border-radius: 2px;
+            background: var(--accent-gradient);
+            animation: progressFill 2s ease forwards;
+        }
+
+        .mockup-ai-status {
+            font-size: 10px;
+            color: #22c55e;
+            margin-top: 6px;
+            font-family: var(--font-mono);
+        }
+
+        /* ============================================================
+           PARTNERS / LOGO CLOUD
+           ============================================================ */
+        .partners {
+            padding: 40px 0 60px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-divider);
+            border-bottom: 1px solid var(--border-divider);
+        }
+
+        .partners-label {
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .partner-logo {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 10px 20px;
+            border: 1px solid var(--border-divider);
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .partner-logo:hover {
+            color: var(--text-primary);
+            border-color: var(--border-card);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .partner-logo svg {
+            width: 18px;
+            height: 18px;
+            opacity: 0.6;
+        }
+
+        /* ============================================================
+           PROBLEM & SOLUTION
+           ============================================================ */
+        .problem-solution {
+            padding: 100px 0;
+        }
+
+        .ps-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .ps-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        @media (min-width: 768px) {
+            .problems-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .problem-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ef4444, #f97316);
+            opacity: 0.8;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--border-glow);
+        }
+
+        .problem-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: rgba(239, 68, 68, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .problem-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .problem-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        .solution-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+        }
+
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        @media (min-width: 768px) {
+            .solution-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .solution-main h3 {
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .solution-main p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .solution-edge {
+            background: var(--bg-badge);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            padding: 24px;
+        }
+
+        .solution-edge h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .solution-edge p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ============================================================
+           TRANSFORMER MATRIX (COMBO SERVICE)
+           ============================================================ */
+        .transformer {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+
+        .transformer-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .transformer-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .transformer-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .transformer-tab {
+            font-family: var(--font-heading);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-card);
+            color: var(--text-secondary);
+            background: var(--bg-card);
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+
+        .transformer-tab:hover {
+            border-color: var(--border-glow);
+            color: var(--text-primary);
+        }
+
+        .transformer-tab.active {
+            background: var(--accent-gradient);
+            color: #020617;
+            border-color: transparent;
+            box-shadow: var(--shadow-cta);
+        }
+
+        .transformer-tab .tab-fire {
+            margin-left: 4px;
+        }
+
+        .transformer-display {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-card);
+        }
+
+        .transformer-panel {
+            display: none;
+            padding: 40px;
+            animation: panelFade 0.4s ease;
+        }
+
+        .transformer-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-visual {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .panel-visual {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .panel-mockup {
+            background: var(--mockup-bg);
+            border: 1px solid var(--mockup-border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            min-height: 240px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel-mockup-header {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .panel-mockup-header .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-blue { background: #3b82f6; }
+        .dot-violet { background: var(--accent-violet); }
+        .dot-cyan { background: var(--accent-cyan); }
+
+        .mockup-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mockup-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: var(--mockup-card);
+            border: 1px solid var(--mockup-border);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .mockup-item-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .mockup-item-bar {
+            flex: 1;
+            height: 4px;
+            background: var(--mockup-border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .mockup-item-bar-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 1s ease;
+        }
+
+        /* Combo special: flow animation */
+        .combo-flow {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: var(--accent-cyan);
+            font-size: 18px;
+            animation: flowPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes flowPulse {
+            0%, 100% { opacity: 0.4; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(3px); }
+        }
+
+        .combo-notification {
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent-cyan);
+            animation: notifyGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes notifyGlow {
+            0%, 100% { box-shadow: 0 0 0 rgba(0, 242, 254, 0); }
+            50% { box-shadow: 0 0 20px rgba(0, 242, 254, 0.15); }
+        }
+
+        .panel-info h3 {
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .panel-info p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .panel-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .panel-benefit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .panel-benefit .check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .transformer-cta {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* ============================================================
+           FEATURES
+           ============================================================ */
+        .features {
+            padding: 100px 0;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .features-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1.5fr 1fr;
+                grid-template-rows: auto auto;
+            }
+
+            .feature-card:first-child {
+                grid-row: 1 / 3;
+            }
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+            border-color: var(--border-glow);
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+
+        .feature-card:hover::after {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
+            background: var(--bg-badge);
+            border: 1px solid var(--border-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .feature-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-cyan);
+            margin-top: 16px;
+            padding: 4px 10px;
+            background: var(--bg-badge);
+            border-radius: var(--radius-full);
+        }
+
+        /* ============================================================
+           ROADMAP
+           ============================================================ */
+        .roadmap {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+
+        .roadmap-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .roadmap-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .roadmap-steps {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .roadmap-steps {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .roadmap-step {
+            text-align: center;
+            position: relative;
+            padding: 32px 24px;
+        }
+
+        .step-number {
+            font-family: var(--font-mono);
+            font-size: 48px;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+
+        .step-badge {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-badge);
+            background: var(--bg-badge);
+            border: 1px solid var(--border-card);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .roadmap-step h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .roadmap-step p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* ============================================================
+           FOUNDER NOTE
+           ============================================================ */
+        .founder {
+            padding: 80px 0;
+        }
+
+        .founder-block {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .founder-quote {
+            font-family: var(--font-heading);
+            font-size: clamp(18px, 2.2vw, 24px);
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .founder-quote::before {
+            content: '"';
+            font-size: 72px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: normal;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .founder-signature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .founder-sig-line {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        .founder-name {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .founder-title {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ============================================================
+           FAQ
+           ============================================================ */
+        .faq {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .faq-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .faq-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .faq-tab {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-card);
+            color: var(--text-secondary);
+            background: var(--bg-card);
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+
+        .faq-tab:hover {
+            border-color: var(--border-glow);
+            color: var(--text-primary);
+        }
+
+        .faq-tab.active {
+            background: var(--accent-gradient);
+            color: #020617;
+            border-color: transparent;
+        }
+
+        .faq-list {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .faq-panel {
+            display: none;
+        }
+
+        .faq-panel.active {
+            display: block;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-md);
+            margin-bottom: 8px;
+            background: var(--bg-card);
+            overflow: hidden;
+            transition: border-color var(--transition-fast);
+        }
+
+        .faq-item:hover {
+            border-color: var(--border-glow);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 24px;
+            font-family: var(--font-heading);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: left;
+            cursor: pointer;
+            background: transparent;
+            transition: color var(--transition-fast);
+        }
+
+        .faq-question:hover {
+            color: var(--accent-cyan);
+        }
+
+        .faq-chevron {
+            width: 20px;
+            height: 20px;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+            color: var(--accent-cyan);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 18px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+           FINAL CTA
+           ============================================================ */
+        .final-cta {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .final-cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(28px, 4vw, 44px);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .final-cta p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto 32px;
+            line-height: 1.65;
+        }
+
+        .final-cta-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.06) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .footer {
+            background: var(--bg-footer);
+            border-top: 1px solid var(--border-divider);
+            padding: 60px 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1.2fr;
+            }
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-top: 12px;
+            max-width: 300px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all var(--transition-fast);
+        }
+
+        .footer-social a:hover {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 14px;
+            color: var(--text-secondary);
+            padding: 5px 0;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .footer-contact-item svg {
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-divider);
+            padding-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-copyright {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-legal a {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-legal a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* ============================================================
+           CONSULTATION MODAL
+           ============================================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-modal-overlay);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-base);
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px) scale(0.97);
+            transition: transform var(--transition-base);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+            background: var(--bg-badge);
+        }
+
+        .modal h2 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .modal-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-input);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all var(--transition-fast);
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #ef4444;
+        }
+
+        .form-error {
+            font-size: 12px;
+            color: #ef4444;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-group input.error + .form-error {
+            display: block;
+        }
+
+        .radio-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .radio-card {
+            position: relative;
+        }
+
+        .radio-card input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-card-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 14px 8px;
+            border: 1px solid var(--border-input);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-align: center;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-input);
+        }
+
+        .radio-card-label .radio-icon {
+            font-size: 20px;
+        }
+
+        .radio-card input:checked + .radio-card-label {
+            border-color: var(--accent-cyan);
+            background: var(--bg-badge);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 1px var(--accent-cyan);
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        .form-success-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(34, 197, 94, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+        }
+
+        .form-success h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .form-success p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        /* ============================================================
+           MOBILE FAB
+           ============================================================ */
+        .mobile-fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            color: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 900;
+            box-shadow: var(--shadow-cta);
+            transition: all var(--transition-base);
+            display: none;
+        }
+
+        .mobile-fab:hover {
+            transform: scale(1.08);
+        }
+
+        .mobile-fab svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        @media (max-width: 1023px) {
+            .mobile-fab { display: flex; }
+        }
+
+        /* ============================================================
+           ANIMATIONS
+           ============================================================ */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes barGrow {
+            from { height: 0; }
+        }
+
+        @keyframes progressFill {
+            from { width: 0; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ============================================================
+           SCROLLBAR
+           ============================================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-card);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================================
+         HEADER
+         ============================================================ -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#" class="header-logo">
+                <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Neural Switch K Logo -->
+                    <rect x="1" y="1" width="38" height="38" rx="8" stroke="url(#logoGrad)" stroke-width="1.5" fill="none"/>
+                    <path d="M12 8V32" stroke="url(#logoGrad)" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M12 20L28 8" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M12 20L28 32" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round"/>
+                    <!-- AI Nodes -->
+                    <circle cx="28" cy="8" r="3" fill="url(#logoGrad)"/>
+                    <circle cx="28" cy="32" r="3" fill="url(#logoGrad)"/>
+                    <circle cx="20" cy="14" r="1.5" fill="#00f2fe" opacity="0.6"/>
+                    <circle cx="20" cy="26" r="1.5" fill="#8b5cf6" opacity="0.6"/>
+                    <circle cx="33" cy="20" r="1.5" fill="#00f2fe" opacity="0.4"/>
+                    <line x1="28" y1="8" x2="33" y2="20" stroke="#00f2fe" stroke-width="0.5" opacity="0.3"/>
+                    <line x1="28" y1="32" x2="33" y2="20" stroke="#8b5cf6" stroke-width="0.5" opacity="0.3"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#00f2fe"/>
+                            <stop offset="100%" stop-color="#8b5cf6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="logo-wordmark">
+                    <span class="logo-name">KognitTech<span class="domain">.cloud</span></span>
+                    <span class="logo-tagline">Intelligent Systems. Seamless Automation.</span>
+                </div>
+            </a>
+
+            <nav class="header-nav">
+                <a href="#solutions">
+                    <span class="lang-id">Solusi</span>
+                    <span class="lang-en">Solutions</span>
+                </a>
+                <a href="#features">
+                    <span class="lang-id">Fitur</span>
+                    <span class="lang-en">Features</span>
+                </a>
+                <a href="#roadmap">
+                    <span class="lang-id">Cara Kerja</span>
+                    <span class="lang-en">How It Works</span>
+                </a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">
+                    <span class="lang-id">Kontak</span>
+                    <span class="lang-en">Contact</span>
+                </a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+                    </svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
+
+                <div class="lang-toggle">
+                    <button class="active" data-lang-btn="id">ID</button>
+                    <button data-lang-btn="en">EN</button>
+                </div>
+
+                <button class="btn btn-primary header-cta" id="headerCta">
+                    <span class="lang-id">Jadwalkan Konsultasi</span>
+                    <span class="lang-en">Schedule Consultation</span>
+                </button>
+
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+    <nav class="mobile-menu" id="mobileMenu">
+        <a href="#solutions" class="mobile-nav-link">
+            <span class="lang-id">Solusi</span>
+            <span class="lang-en">Solutions</span>
+        </a>
+        <a href="#features" class="mobile-nav-link">
+            <span class="lang-id">Fitur</span>
+            <span class="lang-en">Features</span>
+        </a>
+        <a href="#roadmap" class="mobile-nav-link">
+            <span class="lang-id">Cara Kerja</span>
+            <span class="lang-en">How It Works</span>
+        </a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
+        <a href="#contact" class="mobile-nav-link">
+            <span class="lang-id">Kontak</span>
+            <span class="lang-en">Contact</span>
+        </a>
+        <button class="btn btn-primary mobile-cta-btn">
+            <span class="lang-id">Jadwalkan Konsultasi</span>
+            <span class="lang-en">Schedule Consultation</span>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+         HERO SECTION
+         ============================================================ -->
+    <section class="hero" id="hero">
+        <canvas class="hero-particles" id="particlesCanvas"></canvas>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    ⚡ ALL-IN-ONE CLOUD PLATFORM
+                </div>
+
+                <h1>
+                    <span class="lang-id">
+                        Bangun <span class="text-gradient">Sistem Informasi</span> Modern & <span class="text-gradient">Solusi AI</span> Cerdas untuk Melejitkan Efisiensi Bisnis Anda.
+                    </span>
+                    <span class="lang-en">
+                        Build Modern <span class="text-gradient">Information Systems</span> & Smart <span class="text-gradient">AI Solutions</span> to Supercharge Your Business Efficiency.
+                    </span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    <span class="lang-id">
+                        Dari digitalisasi operasional hingga otomatisasi pintar. Kami membangun sistem informasi kustom, modul AI, atau kombinasi keduanya yang dirancang khusus untuk pertumbuhan bisnis Anda. Tanpa ribet, siap pakai di Cloud.
+                    </span>
+                    <span class="lang-en">
+                        From operational digitization to intelligent automation. We build custom information systems, AI modules, or a combination of both, tailored specifically for your business growth. Hassle-free, ready to deploy on the Cloud.
+                    </span>
+                </p>
+
+                <div class="hero-cta-group">
+                    <button class="btn btn-primary" id="heroCta">
+                        <span class="lang-id">Jadwalkan Konsultasi Gratis</span>
+                        <span class="lang-en">Schedule Free Consultation</span>
+                    </button>
+                    <a href="#solutions" class="btn btn-secondary">
+                        <span class="lang-id">Pelajari Lebih Lanjut</span>
+                        <span class="lang-en">Learn More</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V8H8"/></svg>
+                    </a>
+                </div>
+
+                <div class="hero-metrics">
+                    <div class="hero-metric">
+                        <span class="hero-metric-value">99.9%</span>
+                        <span class="hero-metric-label">UPTIME</span>
+                    </div>
+                    <div class="hero-metric">
+                        <span class="hero-metric-value">100%</span>
+                        <span class="hero-metric-label">
+                            <span class="lang-id">CLOUD-BASED</span>
+                            <span class="lang-en">CLOUD-BASED</span>
+                        </span>
+                    </div>
+                    <div class="hero-metric">
+                        <span class="hero-metric-value">∞</span>
+                        <span class="hero-metric-label">
+                            <span class="lang-id">CUSTOM DEV</span>
+                            <span class="lang-en">CUSTOM DEV</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="dashboard-mockup" id="dashboardMockup">
+                    <div class="mockup-header">
+                        <div class="mockup-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="mockup-title">KognitTech Dashboard — v2.0</span>
+                        <span style="width:46px"></span>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-sidebar-nav">
+                            <div class="mockup-sidebar-icon active">📊</div>
+                            <div class="mockup-sidebar-icon">📁</div>
+                            <div class="mockup-sidebar-icon">🤖</div>
+                            <div class="mockup-sidebar-icon">⚙️</div>
+                        </div>
+                        <div class="mockup-main">
+                            <div class="mockup-stats">
+                                <div class="mockup-stat-card">
+                                    <div class="mockup-stat-label">
+                                        <span class="lang-id">Pendapatan</span>
+                                        <span class="lang-en">Revenue</span>
+                                    </div>
+                                    <div class="mockup-stat-value">$48.2K</div>
+                                    <div class="mockup-stat-change">↑ 12.5%</div>
+                                </div>
+                                <div class="mockup-stat-card">
+                                    <div class="mockup-stat-label">
+                                        <span class="lang-id">Pengguna</span>
+                                        <span class="lang-en">Users</span>
+                                    </div>
+                                    <div class="mockup-stat-value">2,847</div>
+                                    <div class="mockup-stat-change">↑ 8.3%</div>
+                                </div>
+                                <div class="mockup-stat-card">
+                                    <div class="mockup-stat-label">
+                                        <span class="lang-id">AI Status</span>
+                                        <span class="lang-en">AI Status</span>
+                                    </div>
+                                    <div class="mockup-stat-value" style="color:#22c55e">
+                                        <span class="lang-id">Aktif</span>
+                                        <span class="lang-en">Active</span>
+                                    </div>
+                                    <div class="mockup-stat-change">● Online</div>
+                                </div>
+                            </div>
+                            <div class="mockup-chart">
+                                <div class="mockup-chart-title">
+                                    <span class="lang-id">Analitik Penjualan</span>
+                                    <span class="lang-en">Sales Analytics</span>
+                                </div>
+                                <div class="chart-bars">
+                                    <div class="chart-bar" style="height:35%"></div>
+                                    <div class="chart-bar" style="height:55%"></div>
+                                    <div class="chart-bar" style="height:40%"></div>
+                                    <div class="chart-bar" style="height:70%"></div>
+                                    <div class="chart-bar" style="height:60%"></div>
+                                    <div class="chart-bar" style="height:85%"></div>
+                                    <div class="chart-bar" style="height:75%"></div>
+                                    <div class="chart-bar" style="height:90%"></div>
+                                    <div class="chart-bar" style="height:65%"></div>
+                                    <div class="chart-bar" style="height:95%"></div>
+                                    <div class="chart-bar" style="height:80%"></div>
+                                    <div class="chart-bar" style="height:88%"></div>
+                                </div>
+                            </div>
+                            <div class="mockup-ai-row">
+                                <div class="mockup-ai-card">
+                                    <div class="mockup-ai-label">
+                                        <div class="ai-pulse"></div>
+                                        <span class="lang-id">🤖 Prediksi AI</span>
+                                        <span class="lang-en">🤖 AI Prediction</span>
+                                    </div>
+                                    <div class="mockup-progress">
+                                        <div class="mockup-progress-fill" style="width:82%"></div>
+                                    </div>
+                                    <div class="mockup-ai-status">
+                                        <span class="lang-id">✓ Akurasi 94.2%</span>
+                                        <span class="lang-en">✓ Accuracy 94.2%</span>
+                                    </div>
+                                </div>
+                                <div class="mockup-ai-card">
+                                    <div class="mockup-ai-label">
+                                        <div class="ai-pulse" style="background:var(--accent-cyan)"></div>
+                                        <span class="lang-id">⚡ Tugas Otomatis</span>
+                                        <span class="lang-en">⚡ Auto Tasks</span>
+                                    </div>
+                                    <div class="mockup-progress">
+                                        <div class="mockup-progress-fill" style="width:100%"></div>
+                                    </div>
+                                    <div class="mockup-ai-status">
+                                        <span class="lang-id">✓ 24 Tugas Selesai</span>
+                                        <span class="lang-en">✓ 24 Tasks Done</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         PARTNERS / LOGO CLOUD
+         ============================================================ -->
+    <section class="partners">
+        <div class="container">
+            <p class="partners-label">
+                <span class="lang-id">Dibangun di atas infrastruktur kelas dunia</span>
+                <span class="lang-en">Built on world-class infrastructure</span>
+            </p>
+            <div class="partners-grid reveal">
+                <div class="partner-logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.75 11.35a4.32 4.32 0 00-3.64-4.28 6.27 6.27 0 00-11.4 2.15A5.13 5.13 0 003 16.5h1.5a.75.75 0 000-1.5H3a3.63 3.63 0 01-.32-7.24 4.77 4.77 0 019.37-.79 2.82 2.82 0 012.57 2.78.75.75 0 00.63.84h.09a.75.75 0 00.74-.66A4.32 4.32 0 0118.75 11.35z"/></svg>
+                    AWS
+                </div>
+                <div class="partner-logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    PostgreSQL
+                </div>
+                <div class="partner-logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 19.5h20L12 2zm0 4l7 13.5H5L12 6z"/></svg>
+                    Vercel
+                </div>
+                <div class="partner-logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3a2 2 0 110 4 2 2 0 010-4zm3 12H9v-1c0-2 4-3.1 6-3.1V17z"/></svg>
+                    n8n
+                </div>
+                <div class="partner-logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v16H4V4zm2 2v12h12V6H6zm2 2h8v8H8V8z"/></svg>
+                    Supabase
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         PROBLEM & SOLUTION
+         ============================================================ -->
+    <section class="problem-solution" id="solutions">
+        <div class="container">
+            <div class="ps-header reveal">
+                <span class="section-badge">
+                    <span class="lang-id">🎯 MASALAH & SOLUSI</span>
+                    <span class="lang-en">🎯 PROBLEM & SOLUTION</span>
+                </span>
+                <h2 class="section-title">
+                    <span class="lang-id">Tantangan Bisnis yang <span class="text-gradient">Kami Selesaikan</span></span>
+                    <span class="lang-en">Business Challenges <span class="text-gradient">We Solve</span></span>
+                </h2>
+                <p class="section-subtitle">
+                    <span class="lang-id">Kami memahami hambatan yang dihadapi bisnis modern dalam era digital. Berikut adalah tiga masalah paling umum yang kami bantu atasi.</span>
+                    <span class="lang-en">We understand the obstacles modern businesses face in the digital era. Here are the three most common problems we help solve.</span>
+                </p>
+            </div>
+
+            <div class="problems-grid">
+                <div class="problem-card reveal stagger-1">
+                    <div class="problem-icon">⏳</div>
+                    <h3>
+                        <span class="lang-id">Operasional Manual & Lambat</span>
+                        <span class="lang-en">Slow & Manual Operations</span>
+                    </h3>
+                    <p>
+                        <span class="lang-id">Banyak waktu terbuang untuk proses harian yang konvensional, memicu risiko human error, dan menghambat bisnis untuk berkembang skala besar.</span>
+                        <span class="lang-en">Significant time wasted on conventional daily processes, increasing the risk of human error and hindering business from scaling up.</span>
+                    </p>
+                </div>
+
+                <div class="problem-card reveal stagger-2">
+                    <div class="problem-icon">🗂️</div>
+                    <h3>
+                        <span class="lang-id">Data Berantakan (Data Silos)</span>
+                        <span class="lang-en">Scattered Data (Data Silos)</span>
+                    </h3>
+                    <p>
+                        <span class="lang-id">Informasi operasional, inventaris, atau keuangan tersebar di berbagai tempat, membuat Anda kesulitan mengambil keputusan strategis yang cepat dan akurat.</span>
+                        <span class="lang-en">Operational, inventory, or financial information is scattered across multiple locations, making it difficult to make fast and accurate strategic decisions.</span>
+                    </p>
+                </div>
+
+                <div class="problem-card reveal stagger-3">
+                    <div class="problem-icon">💰</div>
+                    <h3>
+                        <span class="lang-id">Biaya Infra & Tim IT Mahal</span>
+                        <span class="lang-en">Expensive IT Infrastructure & Teams</span>
+                    </h3>
+                    <p>
+                        <span class="lang-id">Membangun tim developer dan ahli AI internal membutuhkan biaya investasi dan maintenance yang sangat besar.</span>
+                        <span class="lang-en">Building internal developer and AI expert teams requires enormous investment and maintenance costs.</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="solution-block reveal">
+                <div class="solution-content">
+                    <div class="solution-main">
+                        <span class="section-badge">
+                            <span class="lang-id">💡 SOLUSI KAMI</span>
+                            <span class="lang-en">💡 OUR SOLUTION</span>
+                        </span>
+                        <h3>
+                            <span class="lang-id">KognitTech.cloud — <span class="text-gradient">All-in-One</span> IT & AI Partner</span>
+                            <span class="lang-en">KognitTech.cloud — Your <span class="text-gradient">All-in-One</span> IT & AI Partner</span>
+                        </h3>
+                        <p>
+                            <span class="lang-id">Kami hadir sebagai mitra satu pintu. KognitTech.cloud mengeliminasi kerumitan teknis dengan menyediakan arsitektur perangkat lunak yang andal dan kecerdasan buatan terapan, disesuaikan sepenuhnya dengan skala bisnis Anda.</span>
+                            <span class="lang-en">We serve as your one-stop partner. KognitTech.cloud eliminates technical complexity by providing reliable software architecture and applied artificial intelligence, fully customized to your business scale.</span>
+                        </p>
+                    </div>
+                    <div class="solution-edge">
+                        <h4>
+                            ⚡ <span class="lang-id">The Power of Combo</span>
+                            <span class="lang-en">The Power of Combo</span>
+                        </h4>
+                        <p>
+                            <span class="lang-id">Kami tidak hanya membuat software manajemen biasa. Kami mampu menyuntikkan kecerdasan buatan (AI Modules) langsung ke dalam sistem informasi Anda, sehingga data yang terkumpul otomatis diolah menjadi aksi nyata dan prediksi bisnis masa depan.</span>
+                            <span class="lang-en">We don't just build regular management software. We can inject artificial intelligence (AI Modules) directly into your information system, so collected data is automatically processed into real actions and future business predictions.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         TRANSFORMER MATRIX (COMBO SERVICE)
+         ============================================================ -->
+    <section class="transformer" id="transformer">
+        <div class="container">
+            <div class="transformer-header reveal">
+                <span class="section-badge">
+                    <span class="lang-id">🔥 LAYANAN FLEKSIBEL</span>
+                    <span class="lang-en">🔥 FLEXIBLE SERVICES</span>
+                </span>
+                <h2 class="section-title">
+                    <span class="lang-id"><span class="text-gradient">Solution Transformer</span> Matrix</span>
+                    <span class="lang-en"><span class="text-gradient">Solution Transformer</span> Matrix</span>
+                </h2>
+                <p class="section-subtitle">
+                    <span class="lang-id">Pilih kebutuhan Anda — apakah Sistem Informasi saja, Solusi AI saja, atau paduan keduanya yang powerful. Klik untuk melihat transformasinya.</span>
+                    <span class="lang-en">Choose your need — whether it's Information Systems only, AI Solutions only, or the powerful combination of both. Click to see the transformation.</span>
+                </p>
+            </div>
+
+            <div class="transformer-tabs reveal">
+                <button class="transformer-tab active" data-panel="si">
+                    <span class="lang-id">Sistem Informasi</span>
+                    <span class="lang-en">Information Systems</span>
+                </button>
+                <button class="transformer-tab" data-panel="ai">
+                    <span class="lang-id">Solusi AI</span>
+                    <span class="lang-en">AI Solutions</span>
+                </button>
+                <button class="transformer-tab" data-panel="combo">
+                    KognitTech Combo <span class="tab-fire">🔥</span>
+                </button>
+            </div>
+
+            <div class="transformer-display reveal">
+                <!-- Panel SI -->
+                <div class="transformer-panel active" id="panel-si">
+                    <div class="panel-visual">
+                        <div class="panel-mockup">
+                            <div class="panel-mockup-header">
+                                <span class="dot dot-blue"></span>
+                                <span class="lang-id">Sistem Informasi — Dashboard Operasional</span>
+                                <span class="lang-en">Information System — Operations Dashboard</span>
+                            </div>
+                            <div class="mockup-items">
+                                <div class="mockup-item">
+                                    <div class="mockup-item-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">📦</div>
+                                    <span class="lang-id">Manajemen Inventaris</span>
+                                    <span class="lang-en">Inventory Management</span>
+                                    <div class="mockup-item-bar"><div class="mockup-item-bar-fill" style="width:90%;background:#3b82f6"></div></div>
+                                </div>
+                                <div class="mockup-item">
+                                    <div class="mockup-item-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">📊</div>
+                                    <span class="lang-id">Laporan Keuangan</span>
+                                    <span class="lang-en">Financial Reports</span>
+                                    <div class="mockup-item-bar"><div class="mockup-item-bar-fill" style="width:75%;background:#3b82f6"></div></div>
+                                </div>
+                                <div class="mockup-item">
+                                    <div class="mockup-item-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">🚚</div>
+                                    <span class="lang-id">Distribusi & Logistik</span>
+                                    <span class="lang-en">Distribution & Logistics</span>
+                                    <div class="mockup-item-bar"><div class="mockup-item-bar-fill" style="width:82%;background:#3b82f6"></div></div>
+                                </div>
+                                <div class="mockup-item">
+                                    <div class="mockup-item-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">👥</div>
+                                    <span class="lang-id">CRM & Pelanggan</span>
+                                    <span class="lang-en">CRM & Customers</span>
+                                    <div class="mockup-item-bar"><div class="mockup-item-bar-fill" style="width:68%;background:#3b82f6"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel-info">
+                            <h3>
+                                <span class="lang-id">Sistem Informasi Kustom</span>
+                                <span class="lang-en">Custom Information Systems</span>
+                            </h3>
+                            <p>
+                                <span class="lang-id">Hub operasional yang rapi dan terintegrasi. Seluruh data bisnis Anda terpusat dalam satu platform yang intuitif dan mudah digunakan oleh tim Anda.</span>
+                                <span class="lang-en">A neat and integrated operational hub. All your business data is centralized in one intuitive platform that's easy for your team to use.</span>
+                            </p>
+                            <div class="panel-benefits">
+                                <div class="panel-benefit"><span class="check">✓</span>
+                                    <span class="lang-id">Dashboard real-time untuk monitoring</span>
+                                    <span class="lang-en">Real-time dashboard for monitoring</span>
+                                </div>
+                                <div class="panel-benefit"><span class="check">✓</span>
+                                    <span class="lang-id">Otomasi alur kerja operasional</span>
+                                    <span class="lang-en">Operational workflow automation</span>
+                                </div>
+                                <div class="panel-benefit"><span class="check">✓</span>
+                                    <span class="lang-id">Laporan & analitik mendalam</span>
+                                    <span class="lang-en">In-depth reports & analytics</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel AI -->
+                <div class="transformer-panel" id="panel-ai">
+                    <div class="panel-visual">
+                        <div class="panel-mockup">
+                            <div class="panel-mockup-header">
+                                <span class="dot dot-violet"></span>
+                                <span class="lang-id">Solusi AI — Modul Cerdas</span>
+                                <span class="lang-en">AI Solution — Smart Modules</span>
+                            </div>
+                            <div class="mockup-items">
+                                <div class="mockup-item">
+                                    <div class="mockup-item-icon" style="background:rgba(139,92,246,0.15);color:#8b5cf6">🧠</div>
+                                    <span class="lang-id">Prediksi Penjualan</span>
+                                    <span class="lang-en">Sales Prediction</span>
+                                    <div class="mockup-item-bar"><div class="mockup-item-bar-fill" style="width:94%;background:#8b5cf6"></div></div>
+                                </div>
+                                <div class="mockup-item">
+                                    <div class="mockup-item-icon" style="background:rgba(139,92,246,0.15);color:#8b5cf6">📄</div>
+                                    <span class="lang-id">Otomasi Dokumen</span>
+                                    <span class="lang-en">Document Automation</span>
+                                    <div class="mockup-item-bar"><div class="mockup-item-bar-fill" style="width:88%;background:#8b5cf6"></div></div>
+                                </div>
+                                <div class="mockup-item">
+                                    <div class="mockup-item-icon" style="background:rgba(139,92,246,0.15);color:#8b5cf6">🔍</div>
+                                    <span class="lang-id">Analisis Sentimen</span>
+                                    <span class="lang-en">Sentiment Analysis</span>
+                                    <div class="mockup-item-bar"><div class="mockup-item-bar-fill" style="width:79%;background:#8b5cf6"></div></div>
+                                </div>
+                                <div class="mockup-item">
+                                    <div class="mockup-item-icon" style="background:rgba(139,92,246,0.15);color:#8b5cf6">🤖</div>
+                                    <span class="lang-id">Chatbot & Virtual Assistant</span>
+                                    <span class="lang-en">Chatbot & Virtual Assistant</span>
+                                    <div class="mockup-item-bar"><div class="mockup-item-bar-fill" style="width:85%;background:#8b5cf6"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel-info">
+                            <h3>
+                                <span class="lang-id">Solusi AI Terapan</span>
+                                <span class="lang-en">Applied AI Solutions</span>
+                            </h3>
+                            <p>
+                                <span class="lang-id">Manfaatkan kecerdasan buatan untuk otomasi dokumen, analisis data prediktif, hingga optimasi alur kerja tanpa perlu menyewa tim data scientist sendiri.</span>
+                                <span class="lang-en">Leverage artificial intelligence for document automation, predictive data analysis, and workflow optimization without hiring your own data science team.</span>
+                            </p>
+                            <div class="panel-benefits">
+                                <div class="panel-benefit"><span class="check">✓</span>
+                                    <span class="lang-id">Model AI yang dilatih untuk bisnis Anda</span>
+                                    <span class="lang-en">AI models trained for your business</span>
+                                </div>
+                                <div class="panel-benefit"><span class="check">✓</span>
+                                    <span class="lang-id">Prediksi & rekomendasi otomatis</span>
+                                    <span class="lang-en">Automatic predictions & recommendations</span>
+                                </div>
+                                <div class="panel-benefit"><span class="check">✓</span>
+                                    <span class="lang-id">Tanpa perlu tim data scientist</span>
+                                    <span class="lang-en">No data scientist team needed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Combo -->
+                <div class="transformer-panel" id="panel-combo">
+                    <div class="panel-visual">
+                        <div class="panel-mockup" style="border-color: rgba(0,242,254,0.2)">
+                            <div class="panel-mockup-header">
+                                <span class="dot dot-cyan"></span>
+                                <span class="lang-id">KognitTech Combo — SI + AI Fusion</span>
+                                <span class="lang-en">KognitTech Combo — SI + AI Fusion</span>
+                            </div>
+                            <div class="combo-flow">
+                                <div class="mockup-items">
+                                    <div class="mockup-item" style="border-color:rgba(59,130,246,0.2)">
+                                        <div class="mockup-item-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">📊</div>
+                                        <span class="lang-id">Data Operasional Masuk</span>
+                                        <span class="lang-en">Operational Data Input</span>
+                                        <div class="mockup-item-bar"><div class="mockup-item-bar-fill" style="width:100%;background:#3b82f6"></div></div>
+                                    </div>
+                                </div>
+                                <div class="flow-arrow">⬇</div>
+                                <div class="mockup-items">
+                                    <div class="mockup-item" style="border-color:rgba(139,92,246,0.2)">
+                                        <div class="mockup-item-icon" style="background:rgba(139,92,246,0.15);color:#8b5cf6">🧠</div>
+                                        <span class="lang-id">AI Memproses & Memprediksi</span>
+                                        <span class="lang-en">AI Processes & Predicts</span>
+                                        <div class="mockup-item-bar"><div class="mockup-item-bar-fill" style="width:100%;background:linear-gradient(90deg,#8b5cf6,#00f2fe)"></div></div>
+                                    </div>
+                                </div>
+                                <div class="flow-arrow">⬇</div>
+                            </div>
+                            <div class="combo-notification">
+                                ⚡ <span class="lang-id">Tugas Otomatis Berhasil Dijalankan</span>
+                                <span class="lang-en">Automated Task Successfully Executed</span>
+                            </div>
+                        </div>
+                        <div class="panel-info">
+                            <h3>
+                                <span class="lang-id">KognitTech <span class="text-gradient">Combo</span></span>
+                                <span class="lang-en">KognitTech <span class="text-gradient">Combo</span></span>
+                            </h3>
+                            <p>
+                                <span class="lang-id">Kekuatan Sistem Informasi dan AI yang melebur menjadi satu. Data operasional yang terkumpul otomatis diolah oleh modul AI menjadi prediksi bisnis, otomasi tugas, dan insight strategis secara real-time.</span>
+                                <span class="lang-en">The power of Information Systems and AI merged into one. Collected operational data is automatically processed by AI modules into business predictions, task automation, and strategic insights in real-time.</span>
+                            </p>
+                            <div class="panel-benefits">
+                                <div class="panel-benefit"><span class="check" style="background:rgba(0,242,254,0.15);color:#00f2fe">⚡</span>
+                                    <span class="lang-id">SI & AI bekerja sinkron otomatis</span>
+                                    <span class="lang-en">SI & AI work in automatic sync</span>
+                                </div>
+                                <div class="panel-benefit"><span class="check" style="background:rgba(0,242,254,0.15);color:#00f2fe">⚡</span>
+                                    <span class="lang-id">Prediksi real-time dari data operasional</span>
+                                    <span class="lang-en">Real-time predictions from operational data</span>
+                                </div>
+                                <div class="panel-benefit"><span class="check" style="background:rgba(0,242,254,0.15);color:#00f2fe">⚡</span>
+                                    <span class="lang-id">Skalabel untuk pertumbuhan tanpa batas</span>
+                                    <span class="lang-en">Scalable for unlimited growth</span>
+                                </div>
+                                <div class="panel-benefit"><span class="check" style="background:rgba(0,242,254,0.15);color:#00f2fe">⚡</span>
+                                    <span class="lang-id">Full cloud, zero maintenance headache</span>
+                                    <span class="lang-en">Full cloud, zero maintenance headache</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transformer-cta reveal">
+                <button class="btn btn-primary transformer-cta-btn">
+                    <span class="lang-id">Mulai Transformasi Sistem</span>
+                    <span class="lang-en">Start System Transformation</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FEATURES
+         ============================================================ -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="features-header reveal">
+                <span class="section-badge">
+                    <span class="lang-id">⚙️ VALUE PILLARS</span>
+                    <span class="lang-en">⚙️ VALUE PILLARS</span>
+                </span>
+                <h2 class="section-title">
+                    <span class="lang-id">Fitur <span class="text-gradient">Unggulan</span> Kami</span>
+                    <span class="lang-en">Our <span class="text-gradient">Core</span> Features</span>
+                </h2>
+                <p class="section-subtitle">
+                    <span class="lang-id">Setiap solusi dirancang dengan fokus pada outcome bisnis, bukan sekadar teknologi.</span>
+                    <span class="lang-en">Every solution is designed with a focus on business outcomes, not just technology.</span>
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal stagger-1">
+                    <div class="feature-icon">🖥️</div>
+                    <h3>
+                        <span class="lang-id">Sistem Informasi Kustom</span>
+                        <span class="lang-en">Custom Information Systems</span>
+                    </h3>
+                    <p>
+                        <span class="lang-id">Hub operasional yang rapi. Mulai dari manajemen inventaris, sistem distribusi, hingga pencatatan finansial yang dirancang intuitif dan mudah digunakan oleh tim Anda.</span>
+                        <span class="lang-en">A neat operational hub. From inventory management, distribution systems, to financial recording, designed to be intuitive and easy for your team to use.</span>
+                    </p>
+                    <span class="feature-tag">
+                        <span class="lang-id">Tailored IT Systems</span>
+                        <span class="lang-en">Tailored IT Systems</span>
+                    </span>
+                </div>
+
+                <div class="feature-card reveal stagger-2">
+                    <div class="feature-icon">🧠</div>
+                    <h3>
+                        <span class="lang-id">Solusi AI Terapan</span>
+                        <span class="lang-en">Applied AI Solutions</span>
+                    </h3>
+                    <p>
+                        <span class="lang-id">Manfaatkan kecerdasan buatan untuk otomasi dokumen, analisis data prediktif, hingga optimasi alur kerja tanpa perlu menyewa tim data scientist sendiri.</span>
+                        <span class="lang-en">Leverage AI for document automation, predictive data analysis, and workflow optimization without hiring your own data scientist team.</span>
+                    </p>
+                    <span class="feature-tag">
+                        <span class="lang-id">Smart AI Modules</span>
+                        <span class="lang-en">Smart AI Modules</span>
+                    </span>
+                </div>
+
+                <div class="feature-card reveal stagger-3">
+                    <div class="feature-icon">☁️</div>
+                    <h3>
+                        <span class="lang-id">Infrastruktur Cloud & Otomasi</span>
+                        <span class="lang-en">Cloud Infrastructure & Automation</span>
+                    </h3>
+                    <p>
+                        <span class="lang-id">Fleksibel, aman, dan hemat biaya. Seluruh sistem berjalan di atas infrastruktur cloud modern dengan integrasi otomatisasi yang meminimalkan kerja manual.</span>
+                        <span class="lang-en">Flexible, secure, and cost-effective. All systems run on modern cloud infrastructure with automation integration that minimizes manual work.</span>
+                    </p>
+                    <span class="feature-tag">
+                        <span class="lang-id">100% Cloud-Based</span>
+                        <span class="lang-en">100% Cloud-Based</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         ROADMAP
+         ============================================================ -->
+    <section class="roadmap" id="roadmap">
+        <div class="container">
+            <div class="roadmap-header reveal">
+                <span class="section-badge">
+                    <span class="lang-id">🗺️ CARA KERJA</span>
+                    <span class="lang-en">🗺️ HOW IT WORKS</span>
+                </span>
+                <h2 class="section-title">
+                    <span class="lang-id">Langkah Mudah <span class="text-gradient">Memulai</span></span>
+                    <span class="lang-en">Easy Steps to <span class="text-gradient">Get Started</span></span>
+                </h2>
+                <p class="section-subtitle">
+                    <span class="lang-id">Tiga langkah sederhana untuk mentransformasi operasional bisnis Anda.</span>
+                    <span class="lang-en">Three simple steps to transform your business operations.</span>
+                </p>
+            </div>
+
+            <div class="roadmap-steps">
+                <div class="roadmap-step reveal stagger-1">
+                    <div class="step-number">01</div>
+                    <div class="step-badge">
+                        <span class="lang-id">LANGKAH 1</span>
+                        <span class="lang-en">STEP 1</span>
+                    </div>
+                    <h3>
+                        <span class="lang-id">Jadwalkan Diskusi</span>
+                        <span class="lang-en">Schedule a Discussion</span>
+                    </h3>
+                    <p>
+                        <span class="lang-id">Klik tombol CTA dan isi formulir singkat mengenai tantangan operasional yang sedang Anda hadapi.</span>
+                        <span class="lang-en">Click the CTA button and fill out a brief form about the operational challenges you're facing.</span>
+                    </p>
+                </div>
+
+                <div class="roadmap-step reveal stagger-2">
+                    <div class="step-number">02</div>
+                    <div class="step-badge">
+                        <span class="lang-id">LANGKAH 2</span>
+                        <span class="lang-en">STEP 2</span>
+                    </div>
+                    <h3>
+                        <span class="lang-id">Pemetaan Solusi</span>
+                        <span class="lang-en">Solution Mapping</span>
+                    </h3>
+                    <p>
+                        <span class="lang-id">Kami menganalisis kebutuhan Anda untuk merekomendasikan opsi terbaik — SI saja, AI saja, atau integrasi Combo keduanya.</span>
+                        <span class="lang-en">We analyze your needs to recommend the best option — SI only, AI only, or the Combo integration of both.</span>
+                    </p>
+                </div>
+
+                <div class="roadmap-step reveal stagger-3">
+                    <div class="step-number">03</div>
+                    <div class="step-badge">
+                        <span class="lang-id">LANGKAH 3</span>
+                        <span class="lang-en">STEP 3</span>
+                    </div>
+                    <h3>
+                        <span class="lang-id">Deploy & Skala</span>
+                        <span class="lang-en">Deploy & Scale</span>
+                    </h3>
+                    <p>
+                        <span class="lang-id">Tim kami membangun, menguji, dan meluncurkan sistem Anda langsung ke Cloud, lengkap dengan pendampingan hingga tim Anda mahir.</span>
+                        <span class="lang-en">Our team builds, tests, and launches your system directly to the Cloud, complete with guidance until your team is proficient.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOUNDER NOTE
+         ============================================================ -->
+    <section class="founder" id="founder">
+        <div class="container">
+            <div class="founder-block reveal">
+                <span class="section-badge">
+                    <span class="lang-id">💬 DARI PENDIRI KAMI</span>
+                    <span class="lang-en">💬 FROM OUR FOUNDER</span>
+                </span>
+                <div class="founder-quote">
+                    <span class="lang-id">
+                        Kami percaya bahwa efisiensi teknologi tingkat enterprise dan kecerdasan AI seharusnya bisa diakses oleh bisnis yang sedang berkembang tanpa biaya overhead yang raksasa. KognitTech hadir untuk menjembatani kesenjangan tersebut, memastikan sistem Anda bekerja keras untuk Anda, bukan sebaliknya.
+                    </span>
+                    <span class="lang-en">
+                        We believe that enterprise-level technology efficiency and AI intelligence should be accessible to growing businesses without massive overhead costs. KognitTech is here to bridge that gap, ensuring your systems work hard for you, not the other way around.
+                    </span>
+                </div>
+                <div class="founder-signature">
+                    <div class="founder-sig-line">—— ✦ ——</div>
+                    <div class="founder-name">KognitTech Founding Team</div>
+                    <div class="founder-title">
+                        <span class="lang-id">Pendiri & Tim Teknis</span>
+                        <span class="lang-en">Founder & Technical Team</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ
+         ============================================================ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="faq-header reveal">
+                <span class="section-badge">
+                    <span class="lang-id">❓ FAQ</span>
+                    <span class="lang-en">❓ FAQ</span>
+                </span>
+                <h2 class="section-title">
+                    <span class="lang-id">Pertanyaan yang <span class="text-gradient">Sering Diajukan</span></span>
+                    <span class="lang-en">Frequently <span class="text-gradient">Asked Questions</span></span>
+                </h2>
+                <p class="section-subtitle">
+                    <span class="lang-id">Temukan jawaban atas pertanyaan umum seputar layanan, teknis, dan kemitraan kami.</span>
+                    <span class="lang-en">Find answers to common questions about our services, technical details, and partnerships.</span>
+                </p>
+            </div>
+
+            <div class="faq-tabs reveal">
+                <button class="faq-tab active" data-faq-tab="umum">
+                    <span class="lang-id">Umum</span>
+                    <span class="lang-en">General</span>
+                </button>
+                <button class="faq-tab" data-faq-tab="teknis">
+                    <span class="lang-id">Teknis</span>
+                    <span class="lang-en">Technical</span>
+                </button>
+                <button class="faq-tab" data-faq-tab="mitra">
+                    <span class="lang-id">Kemitraan & Biaya</span>
+                    <span class="lang-en">Partnership & Pricing</span>
+                </button>
+            </div>
+
+            <div class="faq-list reveal">
+                <!-- Umum -->
+                <div class="faq-panel active" id="faq-umum">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>
+                                <span class="lang-id">Apa itu KognitTech.cloud dan apa layanan utamanya?</span>
+                                <span class="lang-en">What is KognitTech.cloud and what are its main services?</span>
+                            </span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <span class="lang-id">KognitTech.cloud adalah mitra teknologi All-in-One yang menyediakan jasa pembuatan sistem informasi kustom, solusi kecerdasan buatan (AI), atau kombinasi keduanya. Kami membantu bisnis dari berbagai skala untuk bertransformasi digital secara efisien dan terukur.</span>
+                                <span class="lang-en">KognitTech.cloud is an All-in-One technology partner providing custom information system development, artificial intelligence (AI) solutions, or a combination of both. We help businesses of all scales to transform digitally in an efficient and measurable way.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>
+                                <span class="lang-id">Apakah saya harus menggunakan AI jika hanya butuh sistem informasi biasa?</span>
+                                <span class="lang-en">Do I have to use AI if I only need a regular information system?</span>
+                            </span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <span class="lang-id">Tidak perlu. Layanan kami sangat fleksibel. Anda bisa mulai dengan membangun Sistem Informasi konvensional terlebih dahulu. Ketika bisnis Anda tumbuh dan datanya siap, modul AI bisa disuntikkan kapan saja dengan mudah.</span>
+                                <span class="lang-en">Not at all. Our services are very flexible. You can start by building a conventional Information System first. When your business grows and data is ready, AI modules can be injected at any time with ease.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teknis -->
+                <div class="faq-panel" id="faq-teknis">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>
+                                <span class="lang-id">Bisakah KognitTech mengintegrasikan AI ke sistem yang sudah kami miliki?</span>
+                                <span class="lang-en">Can KognitTech integrate AI into our existing system?</span>
+                            </span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <span class="lang-id">Sangat bisa. Jika perusahaan Anda sudah memiliki sistem atau database internal, kami dapat mengembangkan solusi AI spesifik yang terhubung langsung melalui API aman. Kami akan melakukan audit teknis terlebih dahulu untuk memastikan integrasi yang mulus.</span>
+                                <span class="lang-en">Absolutely. If your company already has internal systems or databases, we can develop specific AI solutions that connect directly via secure APIs. We'll conduct a technical audit first to ensure seamless integration.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>
+                                <span class="lang-id">Bagaimana dengan keamanan data bisnis kami di Cloud?</span>
+                                <span class="lang-en">How about the security of our business data on the Cloud?</span>
+                            </span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <span class="lang-id">Keamanan adalah prioritas utama kami. Kami menerapkan standar enkripsi data end-to-end, manajemen hak akses yang ketat (role-based access control), serta konfigurasi cloud yang optimal untuk memastikan data operasional Anda tetap aman dan privat.</span>
+                                <span class="lang-en">Security is our top priority. We implement end-to-end data encryption standards, strict role-based access control, and optimal cloud configurations to ensure your operational data remains secure and private.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kemitraan & Biaya -->
+                <div class="faq-panel" id="faq-mitra">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>
+                                <span class="lang-id">Berapa lama waktu pengerjaan sebuah proyek?</span>
+                                <span class="lang-en">How long does a project take to complete?</span>
+                            </span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <span class="lang-id">Durasi pengerjaan tergantung pada kompleksitas dan skala proyek. Untuk sistem informasi standar, estimasi umum adalah 4–8 minggu. Proyek Combo (SI + AI) biasanya membutuhkan 8–14 minggu. Kami akan memberikan timeline detail setelah sesi konsultasi awal.</span>
+                                <span class="lang-en">The duration depends on project complexity and scale. For standard information systems, the general estimate is 4–8 weeks. Combo projects (SI + AI) typically require 8–14 weeks. We'll provide a detailed timeline after the initial consultation session.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>
+                                <span class="lang-id">Bagaimana model kerja sama dan biaya yang ditawarkan?</span>
+                                <span class="lang-en">What collaboration model and pricing do you offer?</span>
+                            </span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <span class="lang-id">Kami menawarkan model kerja sama yang fleksibel: project-based (pengerjaan satu kali), retainer (pendampingan berkelanjutan), atau hybrid. Biaya disesuaikan dengan skala kebutuhan Anda. Jadwalkan konsultasi gratis untuk mendapatkan estimasi yang akurat.</span>
+                                <span class="lang-en">We offer flexible collaboration models: project-based (one-time development), retainer (ongoing support), or hybrid. Costs are tailored to your needs. Schedule a free consultation for an accurate estimate.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FINAL CTA
+         ============================================================ -->
+    <section class="final-cta" id="contact">
+        <div class="final-cta-glow"></div>
+        <div class="container">
+            <div class="final-cta-content reveal">
+                <span class="section-badge">
+                    <span class="lang-id">🚀 SIAP MEMULAI?</span>
+                    <span class="lang-en">🚀 READY TO START?</span>
+                </span>
+                <h2>
+                    <span class="lang-id">Siap Mengubah Proses Manual Menjadi <span class="text-gradient">Otomatisasi Berbasis Data</span>?</span>
+                    <span class="lang-en">Ready to Transform Manual Processes into <span class="text-gradient">Data-Driven Automation</span>?</span>
+                </h2>
+                <p>
+                    <span class="lang-id">Jadwalkan sesi demo gratis dengan tim kami dan temukan bagaimana KognitTech dapat mentransformasi operasional bisnis Anda.</span>
+                    <span class="lang-en">Schedule a free demo session with our team and discover how KognitTech can transform your business operations.</span>
+                </p>
+                <button class="btn btn-primary" id="finalCta">
+                    <span class="lang-id">Amankan Sesi Demo Anda</span>
+                    <span class="lang-en">Secure Your Demo Session</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+         ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="header-logo" style="margin-bottom:4px">
+                        <svg class="logo-mark" viewBox="0 0 40 40" fill="none" width="32" height="32">
+                            <rect x="1" y="1" width="38" height="38" rx="8" stroke="url(#logoGrad2)" stroke-width="1.5" fill="none"/>
+                            <path d="M12 8V32" stroke="url(#logoGrad2)" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M12 20L28 8" stroke="url(#logoGrad2)" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M12 20L28 32" stroke="url(#logoGrad2)" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="28" cy="8" r="3" fill="url(#logoGrad2)"/>
+                            <circle cx="28" cy="32" r="3" fill="url(#logoGrad2)"/>
+                            <defs><linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#00f2fe"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs>
+                        </svg>
+                        <span class="logo-name" style="font-size:17px">KognitTech<span class="domain">.cloud</span></span>
+                    </a>
+                    <p>
+                        <span class="lang-id">Intelligent Systems. Seamless Automation. Mitra teknologi All-in-One untuk pertumbuhan bisnis Anda.</span>
+                        <span class="lang-en">Intelligent Systems. Seamless Automation. Your All-in-One technology partner for business growth.</span>
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="LinkedIn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+                        </a>
+                        <a href="#" aria-label="GitHub">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.42-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.93 0-1.31.468-2.382 1.235-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23A11.51 11.51 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.652.242 2.873.118 3.176.77.838 1.233 1.91 1.233 3.22 0 4.61-2.807 5.624-5.479 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span class="lang-id">Navigasi</span>
+                        <span class="lang-en">Navigation</span>
+                    </h4>
+                    <a href="#solutions">
+                        <span class="lang-id">Solusi</span>
+                        <span class="lang-en">Solutions</span>
+                    </a>
+                    <a href="#features">
+                        <span class="lang-id">Fitur</span>
+                        <span class="lang-en">Features</span>
+                    </a>
+                    <a href="#roadmap">
+                        <span class="lang-id">Cara Kerja</span>
+                        <span class="lang-en">How It Works</span>
+                    </a>
+                    <a href="#faq">FAQ</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>
+                        <span class="lang-id">Hubungi Kami</span>
+                        <span class="lang-en">Contact Us</span>
+                    </h4>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <span>hello@kognittech.cloud</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                        <span>WhatsApp Official</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span class="footer-copyright">&copy; 2026 KognitTech. All rights reserved.</span>
+                <div class="footer-legal">
+                    <a href="#">
+                        <span class="lang-id">Kebijakan Privasi</span>
+                        <span class="lang-en">Privacy Policy</span>
+                    </a>
+                    <a href="#">
+                        <span class="lang-id">Syarat & Ketentuan</span>
+                        <span class="lang-en">Terms & Conditions</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         CONSULTATION MODAL
+         ============================================================ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" style="position:relative">
+            <button class="modal-close" id="modalClose">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <div id="formContent">
+                <h2>
+                    <span class="lang-id">Jadwalkan Konsultasi Gratis</span>
+                    <span class="lang-en">Schedule Free Consultation</span>
+                </h2>
+                <p class="modal-subtitle">
+                    <span class="lang-id">Isi formulir berikut dan tim kami akan segera menghubungi Anda melalui WhatsApp.</span>
+                    <span class="lang-en">Fill out the form below and our team will contact you via WhatsApp shortly.</span>
+                </p>
+
+                <form id="consultationForm" novalidate>
+                    <div class="form-group">
+                        <label>
+                            <span class="lang-id">Nama Lengkap *</span>
+                            <span class="lang-en">Full Name *</span>
+                        </label>
+                        <input type="text" id="formName" required placeholder="John Doe">
+                        <span class="form-error">
+                            <span class="lang-id">Mohon isi nama lengkap Anda</span>
+                            <span class="lang-en">Please enter your full name</span>
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span class="lang-id">Nama Perusahaan *</span>
+                            <span class="lang-en">Company Name *</span>
+                        </label>
+                        <input type="text" id="formCompany" required placeholder="PT Maju Bersama">
+                        <span class="form-error">
+                            <span class="lang-id">Mohon isi nama perusahaan</span>
+                            <span class="lang-en">Please enter your company name</span>
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="formEmail" required placeholder="john@company.com">
+                        <span class="form-error">
+                            <span class="lang-id">Format email tidak valid</span>
+                            <span class="lang-en">Invalid email format</span>
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span class="lang-id">Nomor WhatsApp *</span>
+                            <span class="lang-en">WhatsApp Number *</span>
+                        </label>
+                        <input type="tel" id="formWhatsapp" required placeholder="08123456789">
+                        <span class="form-error">
+                            <span class="lang-id">Nomor WhatsApp tidak valid (min. 10 digit)</span>
+                            <span class="lang-en">Invalid WhatsApp number (min. 10 digits)</span>
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span class="lang-id">Skala Bisnis *</span>
+                            <span class="lang-en">Business Scale *</span>
+                        </label>
+                        <div class="radio-cards">
+                            <div class="radio-card">
+                                <input type="radio" name="scale" id="scaleStartup" value="UMKM / Startup" required>
+                                <label class="radio-card-label" for="scaleStartup">
+                                    <span class="radio-icon">🌱</span>
+                                    <span class="lang-id">UMKM / Rintisan</span>
+                                    <span class="lang-en">SME / Startup</span>
+                                </label>
+                            </div>
+                            <div class="radio-card">
+                                <input type="radio" name="scale" id="scaleMid" value="Bisnis Menengah">
+                                <label class="radio-card-label" for="scaleMid">
+                                    <span class="radio-icon">🏢</span>
+                                    <span class="lang-id">Menengah</span>
+                                    <span class="lang-en">Mid-Size</span>
+                                </label>
+                            </div>
+                            <div class="radio-card">
+                                <input type="radio" name="scale" id="scaleEnterprise" value="Enterprise">
+                                <label class="radio-card-label" for="scaleEnterprise">
+                                    <span class="radio-icon">🏛️</span>
+                                    Enterprise
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary form-submit">
+                        <span class="lang-id">Kirim & Hubungi via WhatsApp</span>
+                        <span class="lang-en">Submit & Contact via WhatsApp</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="form-success" id="formSuccess">
+                <div class="form-success-icon">✓</div>
+                <h3>
+                    <span class="lang-id">Terima Kasih!</span>
+                    <span class="lang-en">Thank You!</span>
+                </h3>
+                <p>
+                    <span class="lang-id">Formulir Anda berhasil dikirim. Anda akan diarahkan ke WhatsApp kami untuk konfirmasi jadwal konsultasi.</span>
+                    <span class="lang-en">Your form has been submitted successfully. You will be redirected to our WhatsApp to confirm your consultation schedule.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile FAB -->
+    <button class="mobile-fab" id="mobileFab" aria-label="Schedule Consultation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    </button>
+
+    <!-- ============================================================
+         JAVASCRIPT
+         ============================================================ -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ========================================
+               THEME MANAGEMENT
+               ======================================== */
+            const html = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+
+            function getPreferredTheme() {
+                const stored = localStorage.getItem('kt-theme');
+                if (stored) return stored;
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                    return 'light';
+                }
+                return 'dark';
+            }
+
+            function setTheme(theme) {
+                html.setAttribute('data-theme', theme);
+                localStorage.setItem('kt-theme', theme);
+            }
+
+            setTheme(getPreferredTheme());
+
+            themeToggle.addEventListener('click', function () {
+                const current = html.getAttribute('data-theme');
+                setTheme(current === 'dark' ? 'light' : 'dark');
+            });
+
+            /* ========================================
+               LANGUAGE MANAGEMENT
+               ======================================== */
+            const langBtns = document.querySelectorAll('[data-lang-btn]');
+
+            function getPreferredLang() {
+                const stored = localStorage.getItem('kt-lang');
+                if (stored) return stored;
+                const browserLang = navigator.language || navigator.userLanguage;
+                return browserLang.startsWith('id') ? 'id' : 'en';
+            }
+
+            function setLang(lang) {
+                html.setAttribute('data-lang', lang);
+                localStorage.setItem('kt-lang', lang);
+                langBtns.forEach(function (btn) {
+                    btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+                });
+            }
+
+            setLang(getPreferredLang());
+
+            langBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    setLang(this.getAttribute('data-lang-btn'));
+                });
+            });
+
+            /* ========================================
+               HEADER SCROLL BEHAVIOR
+               ======================================== */
+            const header = document.getElementById('header');
+            let lastScrollY = 0;
+
+            function handleScroll() {
+                const scrollY = window.scrollY;
+                header.classList.toggle('scrolled', scrollY > 50);
+                lastScrollY = scrollY;
+            }
+
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            handleScroll();
+
+            /* ========================================
+               MOBILE MENU
+               ======================================== */
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu() {
+                hamburger.classList.toggle('active');
+                mobileMenu.classList.toggle('open');
+                mobileOverlay.classList.toggle('open');
+                document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+            }
+
+            hamburger.addEventListener('click', toggleMobileMenu);
+            mobileOverlay.addEventListener('click', toggleMobileMenu);
+
+            mobileNavLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    if (mobileMenu.classList.contains('open')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            /* ========================================
+               CONSULTATION MODAL
+               ======================================== */
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalClose = document.getElementById('modalClose');
+            const formContent = document.getElementById('formContent');
+            const formSuccess = document.getElementById('formSuccess');
+            const form = document.getElementById('consultationForm');
+
+            function openModal() {
+                modalOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                // Reset form state
+                formContent.style.display = 'block';
+                formSuccess.classList.remove('show');
+                form.reset();
+                clearErrors();
+            }
+
+            function closeModal() {
+                modalOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            // CTA buttons that open modal
+            var ctaButtons = [
+                document.getElementById('headerCta'),
+                document.getElementById('heroCta'),
+                document.getElementById('finalCta'),
+                document.getElementById('mobileFab'),
+                document.querySelector('.transformer-cta-btn'),
+                document.querySelector('.mobile-cta-btn')
+            ];
+
+            ctaButtons.forEach(function (btn) {
+                if (btn) {
+                    btn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        openModal();
+                    });
+                }
+            });
+
+            modalClose.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', function (e) {
+                if (e.target === modalOverlay) closeModal();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modalOverlay.classList.contains('open')) {
+                    closeModal();
+                }
+            });
+
+            /* ========================================
+               FORM VALIDATION
+               ======================================== */
+            function clearErrors() {
+                form.querySelectorAll('input').forEach(function (input) {
+                    input.classList.remove('error');
+                });
+            }
+
+            function validateEmail(email) {
+                var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            function validatePhone(phone) {
+                var digits = phone.replace(/\D/g, '');
+                return digits.length >= 10;
+            }
+
+            // Real-time validation
+            var formEmail = document.getElementById('formEmail');
+            var formWhatsapp = document.getElementById('formWhatsapp');
+
+            formEmail.addEventListener('blur', function () {
+                if (this.value && !validateEmail(this.value)) {
+                    this.classList.add('error');
+                } else {
+                    this.classList.remove('error');
+                }
+            });
+
+            formWhatsapp.addEventListener('blur', function () {
+                if (this.value && !validatePhone(this.value)) {
+                    this.classList.add('error');
+                } else {
+                    this.classList.remove('error');
+                }
+            });
+
+            formEmail.addEventListener('input', function () {
+                if (this.classList.contains('error') && validateEmail(this.value)) {
+                    this.classList.remove('error');
+                }
+            });
+
+            formWhatsapp.addEventListener('input', function () {
+                if (this.classList.contains('error') && validatePhone(this.value)) {
+                    this.classList.remove('error');
+                }
+            });
+
+            // Form submission
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                clearErrors();
+                var valid = true;
+
+                var name = document.getElementById('formName');
+                var company = document.getElementById('formCompany');
+                var email = document.getElementById('formEmail');
+                var whatsapp = document.getElementById('formWhatsapp');
+                var scale = form.querySelector('input[name="scale"]:checked');
+
+                if (!name.value.trim()) { name.classList.add('error'); valid = false; }
+                if (!company.value.trim()) { company.classList.add('error'); valid = false; }
+                if (!email.value.trim() || !validateEmail(email.value)) { email.classList.add('error'); valid = false; }
+                if (!whatsapp.value.trim() || !validatePhone(whatsapp.value)) { whatsapp.classList.add('error'); valid = false; }
+                if (!scale) {
+                    // Highlight radio cards area
+                    document.querySelector('.radio-cards').style.outline = '2px solid #ef4444';
+                    document.querySelector('.radio-cards').style.outlineOffset = '4px';
+                    document.querySelector('.radio-cards').style.borderRadius = '8px';
+                    valid = false;
+                } else {
+                    document.querySelector('.radio-cards').style.outline = 'none';
+                }
+
+                if (!valid) return;
+
+                // Success
+                formContent.style.display = 'none';
+                formSuccess.classList.add('show');
+
+                // Build WhatsApp message
+                var currentLang = html.getAttribute('data-lang');
+                var phone = whatsapp.value.replace(/\D/g, '');
+                if (phone.startsWith('0')) phone = '62' + phone.substring(1);
+
+                var msg;
+                if (currentLang === 'en') {
+                    msg = encodeURIComponent(
+                        'Hello KognitTech, I am ' + name.value.trim() +
+                        ' from ' + company.value.trim() +
+                        '. I would like to confirm our initial consultation schedule.\n\n' +
+                        'Business Scale: ' + (scale ? scale.value : '-') + '\n' +
+                        'Email: ' + email.value.trim()
+                    );
+                } else {
+                    msg = encodeURIComponent(
+                        'Halo KognitTech, saya ' + name.value.trim() +
+                        ' dari ' + company.value.trim() +
+                        ' ingin mengonfirmasi jadwal konsultasi awal kami.\n\n' +
+                        'Skala Bisnis: ' + (scale ? scale.value : '-') + '\n' +
+                        'Email: ' + email.value.trim()
+                    );
+                }
+
+                // Redirect to WhatsApp after short delay
+                setTimeout(function () {
+                    window.open('https://wa.me/' + phone + '?text=' + msg, '_blank');
+                }, 1500);
+            });
+
+            /* ========================================
+               FAQ ACCORDION
+               ======================================== */
+            var faqTabs = document.querySelectorAll('[data-faq-tab]');
+            var faqPanels = document.querySelectorAll('.faq-panel');
+
+            faqTabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    var target = this.getAttribute('data-faq-tab');
+                    faqTabs.forEach(function (t) { t.classList.remove('active'); });
+                    faqPanels.forEach(function (p) { p.classList.remove('active'); });
+                    this.classList.add('active');
+                    document.getElementById('faq-' + target).classList.add('active');
+                    // Close all open items
+                    document.querySelectorAll('.faq-item.open').forEach(function (item) {
+                        item.classList.remove('open');
+                        item.querySelector('.faq-answer').style.maxHeight = '0';
+                    });
+                });
+            });
+
+            document.querySelectorAll('.faq-question').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var item = this.closest('.faq-item');
+                    var answer = item.querySelector('.faq-answer');
+                    var isOpen = item.classList.contains('open');
+
+                    // Close all siblings (single open accordion)
+                    var panel = item.closest('.faq-panel');
+                    panel.querySelectorAll('.faq-item.open').forEach(function (openItem) {
+                        openItem.classList.remove('open');
+                        openItem.querySelector('.faq-answer').style.maxHeight = '0';
+                    });
+
+                    if (!isOpen) {
+                        item.classList.add('open');
+                        answer.style.maxHeight = answer.scrollHeight + 'px';
+                    }
+                });
+            });
+
+            /* ========================================
+               TRANSFORMER MATRIX TABS
+               ======================================== */
+            var transformerTabs = document.querySelectorAll('.transformer-tab');
+            var transformerPanels = document.querySelectorAll('.transformer-panel');
+
+            transformerTabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    var target = this.getAttribute('data-panel');
+                    transformerTabs.forEach(function (t) { t.classList.remove('active'); });
+                    transformerPanels.forEach(function (p) { p.classList.remove('active'); });
+                    this.classList.add('active');
+                    document.getElementById('panel-' + target).classList.add('active');
+                });
+            });
+
+            /* ========================================
+               SCROLL REVEAL (INTERSECTION OBSERVER)
+               ======================================== */
+            var revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -40px 0px'
+                });
+
+                revealElements.forEach(function (el) {
+                    observer.observe(el);
+                });
+            } else {
+                // Fallback
+                revealElements.forEach(function (el) {
+                    el.classList.add('visible');
+                });
+            }
+
+            /* ========================================
+               3D TILT ON DASHBOARD MOCKUP
+               ======================================== */
+            var mockup = document.getElementById('dashboardMockup');
+
+            if (mockup && window.innerWidth >= 1024) {
+                var heroSection = document.querySelector('.hero');
+
+                heroSection.addEventListener('mousemove', function (e) {
+                    var rect = mockup.getBoundingClientRect();
+                    var centerX = rect.left + rect.width / 2;
+                    var centerY = rect.top + rect.height / 2;
+                    var rotateY = ((e.clientX - centerX) / rect.width) * 8;
+                    var rotateX = ((centerY - e.clientY) / rect.height) * 8;
+
+                    mockup.style.transform = 'perspective(1000px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
+                });
+
+                heroSection.addEventListener('mouseleave', function () {
+                    mockup.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+                    mockup.style.transition = 'transform 0.5s ease';
+                    setTimeout(function () {
+                        mockup.style.transition = '';
+                    }, 500);
+                });
+            }
+
+            /* ========================================
+               PARTICLE CANVAS (NEURAL NETWORK)
+               ======================================== */
+            var canvas = document.getElementById('particlesCanvas');
+            var ctx = canvas.getContext('2d');
+            var particles = [];
+            var particleCount = 60;
+            var maxDistance = 150;
+            var animationId;
+
+            function isMobile() {
+                return window.innerWidth < 768;
+            }
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function createParticle() {
+                return {
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    radius: Math.random() * 2 + 1,
+                    color: Math.random() > 0.5 ? '0, 242, 254' : '139, 92, 246'
+                };
+            }
+
+            function initParticles() {
+                particles = [];
+                if (isMobile()) return;
+                var count = window.innerWidth < 1024 ? 35 : particleCount;
+                for (var i = 0; i < count; i++) {
+                    particles.push(createParticle());
+                }
+            }
+
+            function drawParticles() {
+                if (isMobile()) {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    return;
+                }
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                var theme = html.getAttribute('data-theme');
+                var opacity = theme === 'dark' ? 0.4 : 0.15;
+
+                // Draw connections
+                for (var i = 0; i < particles.length; i++) {
+                    for (var j = i + 1; j < particles.length; j++) {
+                        var dx = particles[i].x - particles[j].x;
+                        var dy = particles[i].y - particles[j].y;
+                        var dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < maxDistance) {
+                            var alpha = (1 - dist / maxDistance) * opacity * 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = 'rgba(' + particles[i].color + ', ' + alpha + ')';
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Draw particles
+                for (var k = 0; k < particles.length; k++) {
+                    var p = particles[k];
+
+                    // Update position
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // Bounce off edges
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                    // Draw particle
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(' + p.color + ', ' + opacity + ')';
+                    ctx.fill();
+
+                    // Glow effect
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius * 3, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(' + p.color + ', ' + (opacity * 0.15) + ')';
+                    ctx.fill();
+                }
+
+                animationId = requestAnimationFrame(drawParticles);
+            }
+
+            resizeCanvas();
+            initParticles();
+            drawParticles();
+
+            window.addEventListener('resize', function () {
+                resizeCanvas();
+                initParticles();
+            });
+
+            // Stop animation when not visible
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) {
+                    cancelAnimationFrame(animationId);
+                } else {
+                    drawParticles();
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
